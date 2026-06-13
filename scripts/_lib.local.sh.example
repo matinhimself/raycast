@@ -1,0 +1,8 @@
+# Copy this file to _lib.local.sh and edit as needed.
+# _lib.local.sh is gitignored so your personal settings stay local.
+
+# If you route the Claude API through a local proxy, set it here:
+# export HTTPS_PROXY="http://127.0.0.1:10814"
+
+# Override the claude binary location if it's not on the default PATH:
+# export PATH="/opt/homebrew/bin:$PATH"
