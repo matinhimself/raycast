@@ -1,2 +1,3 @@
 scripts/_lib.local.sh
 scripts/repos.conf
+scripts/claude-commit-message.personal.sh
