@@ -6,16 +6,20 @@
 # @raycast.packageName Claude
 
 # @raycast.icon 📝
-# @raycast.argument1 { "type": "text", "placeholder": "Repo path (optional, default: use clipboard diff)", "optional": true }
-# @raycast.description Generate a conventional commit message from a git diff.
+# @raycast.argument1 { "type": "text", "placeholder": "Repo alias or path (optional, default: clipboard diff)", "optional": true }
+# @raycast.description Generate a conventional commit message from a git diff. Pass an alias from repos.conf or a path.
 
 set -euo pipefail
 source "$(dirname "$0")/_lib.sh"
 
-REPO_PATH="${1:-}"
+REPO_ARG="${1:-}"
 
-if [ -n "$REPO_PATH" ]; then
-    REPO_PATH="${REPO_PATH/#\~/$HOME}"
+if [ -n "$REPO_ARG" ]; then
+    REPO_PATH="$(resolve_repo "$REPO_ARG")"
+    if [ ! -d "$REPO_PATH" ]; then
+        echo "Not a directory: $REPO_PATH (resolved from '$REPO_ARG'). Check scripts/repos.conf or pass a valid path." >&2
+        exit 1
+    fi
     DIFF="$(git -C "$REPO_PATH" diff --staged)"
     if [ -z "$DIFF" ]; then
         DIFF="$(git -C "$REPO_PATH" diff)"

@@ -1,0 +1,12 @@
+# Copy this file to repos.conf to define short aliases for repos you
+# commit to often. repos.conf is gitignored.
+#
+# Format: <alias> <path>   (whitespace-separated, ~ is expanded)
+# Lines starting with # are ignored.
+#
+# Then in Raycast, run "Claude Commit Message" with the alias as the
+# argument instead of typing the full path.
+
+# work     ~/projects/wallex/main
+# raycast  ~/projects/github.com/matinhimself/raycast
+# side     ~/code/side-thing

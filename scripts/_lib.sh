@@ -25,6 +25,24 @@ get_input() {
     fi
 }
 
+# resolve_repo: takes a string that's either a repo alias (defined in
+# scripts/repos.conf) or a literal path, and prints the resolved absolute path.
+# Falls back to the input unchanged if no alias matches.
+resolve_repo() {
+    local key="$1"
+    local conf="$(dirname "$0")/repos.conf"
+    if [ -f "$conf" ]; then
+        # Match the alias as the first whitespace-separated token on a non-comment line.
+        local path
+        path="$(awk -v k="$key" '!/^[[:space:]]*#/ && $1 == k { $1=""; sub(/^[[:space:]]+/, ""); print; exit }' "$conf")"
+        if [ -n "$path" ]; then
+            printf '%s' "${path/#\~/$HOME}"
+            return
+        fi
+    fi
+    printf '%s' "${key/#\~/$HOME}"
+}
+
 # run_claude: takes a system instruction as $1 and the user content on stdin,
 # prints the model output to stdout, and also copies it to the clipboard.
 run_claude() {
